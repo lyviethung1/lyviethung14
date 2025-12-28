@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html class="dark" lang="vi">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>WEBSITE CỦA LY VIET HUNG - Phân Tích Cảm Xúc Review</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="config.js"></script>
+    <link href="style.css" rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3b82f6',
+                        background: {
+                            light: '#f3f4f6',
+                            dark: '#111827'
+                        },
+                        surface: {
+                            dark: '#1f2937'
+                        }
+                    },
+                    fontFamily: {
+                        display: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display min-h-screen flex flex-col antialiased text-slate-900 dark:text-white">
+    
+    <!-- Navbar -->
+    <nav class="bg-white dark:bg-surface-dark border-b border-gray-200 dark:border-gray-700 px-6 py-3 flex justify-between items-center sticky top-0 z-50">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-primary/20 rounded-lg flex items-center justify-center">
+                <span class="material-symbols-outlined text-primary">analytics</span>
+            </div>
+            <h1 class="text-lg font-bold hidden sm:block">Phân Tích Cảm Xúc</h1>
+        </div>
+        <div class="flex items-center gap-4">
+            <a href="index3.html" class="text-sm font-medium text-slate-500 hover:text-primary transition-colors flex items-center gap-1" title="Chuyển sang giao diện Mobile">
+                <span class="material-symbols-outlined text-[20px]">smartphone</span>
+                <span class="hidden sm:inline">Giao diện Người Dùng</span>
+            </a>
+            <a href="import.html" class="hidden md:flex items-center gap-2 text-sm font-medium text-primary bg-primary/10 px-4 py-2 rounded-lg hover:bg-primary/20 transition-colors">
+                <span class="material-symbols-outlined text-[18px]">add</span>
+                Nhập dữ liệu
+            </a>
+            <a href="index.html" class="hidden sm:block text-sm font-medium text-slate-500 hover:text-primary transition-colors">Đăng xuất</a>
+            <a href="index5.html" class="w-9 h-9 rounded-full bg-gradient-to-tr from-primary to-blue-400 flex items-center justify-center text-white font-bold text-sm shadow-lg shadow-primary/30 hover:ring-2 ring-primary/50 transition-all" title="Cài đặt">LH</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-4 md:p-8 max-w-7xl mx-auto w-full space-y-8">
+        
+        <!-- Header Section -->
+        <div>
+            <h2 class="text-2xl md:text-3xl font-bold">Phân Tích Cảm Xúc Khách Hàng</h2>
+            <div class="flex items-center gap-3 mt-2">
+                <p class="text-slate-500 dark:text-slate-400">Thấu hiểu khách hàng từ dữ liệu review đa kênh.</p>
+                <span id="dataStatus" class="hidden px-2 py-0.5 rounded text-xs font-medium bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">Dữ liệu mới cập nhật</span>
+            </div>
+        </div>
+
+        <!-- Charts Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            
+            <!-- Chart 1: The "What" (Trend) -->
+            <div class="bg-white dark:bg-surface-dark p-6 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 flex flex-col">
+                <div class="mb-6">
+                    <h3 class="text-lg font-bold flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary">show_chart</span>
+                        Xu hướng cảm xúc (7 ngày qua)
+                    </h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Theo dõi biến động tích cực/tiêu cực theo thời gian.</p>
+                </div>
+                <div class="flex-1 min-h-[300px]">
+                    <canvas id="trendChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Chart 2: Sentiment Distribution -->
+            <div class="bg-white dark:bg-surface-dark p-6 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 flex flex-col">
+                <div class="mb-6">
+                    <h3 class="text-lg font-bold flex items-center gap-2">
+                        <span class="material-symbols-outlined text-blue-500">pie_chart</span>
+                        Phân bố cảm xúc khách hàng
+                    </h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Hiển thị tỷ lệ: Tích cực, Trung tính, Tiêu cực</p>
+                </div>
+                <div class="flex-1 min-h-[300px]">
+                    <canvas id="distributionChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chart 3: Business Impact Analysis (Correlation) - NEW FEATURE -->
+        <div class="bg-white dark:bg-surface-dark p-6 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700">
+            <div class="mb-6">
+                <h3 class="text-lg font-bold flex items-center gap-2">
+                    <span class="material-symbols-outlined text-purple-500">query_stats</span>
+                    Tác động Review đến Doanh số
+                </h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400">Phân tích tương quan: Khi tiêu cực tăng, doanh thu tháng sau bị ảnh hưởng thế nào?</p>
+            </div>
+            <div class="h-[350px]">
+                <canvas id="impactChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Section 3: The "What Next" (Recommendations) -->
+        <div class="bg-white dark:bg-surface-dark p-6 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700">
+            <h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+                <span class="material-symbols-outlined text-yellow-500">lightbulb</span>
+                Đề xuất hành động tiếp theo
+            </h3>
+            <div id="recommendationsContainer" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Nội dung sẽ được JavaScript điền vào dựa trên dữ liệu nhập -->
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // Check for imported data from localStorage
+        const storedData = localStorage.getItem('analysisData');
+        const analysisData = storedData ? JSON.parse(storedData) : null;
+
+        // Show status badge if data exists
+        if (analysisData) {
+            document.getElementById('dataStatus').classList.remove('hidden');
+            document.getElementById('dataStatus').textContent = `Cập nhật: ${analysisData.timestamp}`;
+        }
+
+        // Default Data (Fallback)
+        const defaultData = {
+            trend: {
+                positive: [65, 59, 80, 81, 56, 55, 70],
+                negative: [28, 48, 40, 19, 36, 27, 20],
+                neutral: [12, 15, 10, 12, 15, 10, 10]
+            },
+            businessImpact: {
+                labels: ['Tháng 1', 'Tháng 2', 'Tháng 3', 'Tháng 4', 'Tháng 5', 'Tháng 6'],
+                negativeReviews: [15, 85, 30, 20, 15, 10], // Tháng 2 bị phốt
+                revenue: [500, 480, 320, 390, 480, 550]     // Tháng 3 doanh thu tụt (Lag effect)
+            },
+            topics: {
+                labels: ['Thái độ phục vụ', 'Chất lượng sản phẩm', 'Giá cả', 'Vận chuyển', 'Khác'],
+                data: [65, 45, 30, 20, 15]
+            },
+            recommendations: [
+                {
+                    title: "Cải thiện Thái độ phục vụ",
+                    desc: 'Phát hiện cụm từ "nhân viên thô lỗ" tăng cao.',
+                    action: "Tổ chức training lại quy trình CSKH cho chi nhánh A.",
+                    style: "red"
+                },
+                {
+                    title: "Rà soát Giá cả",
+                    desc: "Khách hàng so sánh giá với đối thủ X.",
+                    action: "Cân nhắc tung voucher giảm giá ngắn hạn.",
+                    style: "yellow"
+                },
+                {
+                    title: "Duy trì Chất lượng",
+                    desc: "Phản hồi tích cực về độ bền sản phẩm.",
+                    action: "Sử dụng feedback này cho chiến dịch Marketing tới.",
+                    style: "blue"
+                }
+            ]
+        };
+
+        const currentData = analysisData || defaultData;
+
+        // Render Recommendations (Hiển thị đề xuất động)
+        const recContainer = document.getElementById('recommendationsContainer');
+        if (currentData.recommendations) {
+            const styles = {
+                red: { bg: 'bg-red-50 dark:bg-red-900/10', border: 'border-red-100 dark:border-red-800/30', text: 'text-red-600 dark:text-red-400' },
+                yellow: { bg: 'bg-yellow-50 dark:bg-yellow-900/10', border: 'border-yellow-100 dark:border-yellow-800/30', text: 'text-yellow-600 dark:text-yellow-400' },
+                blue: { bg: 'bg-blue-50 dark:bg-blue-900/10', border: 'border-blue-100 dark:border-blue-800/30', text: 'text-blue-600 dark:text-blue-400' },
+                green: { bg: 'bg-green-50 dark:bg-green-900/10', border: 'border-green-100 dark:border-green-800/30', text: 'text-green-600 dark:text-green-400' }
+            };
+            
+            recContainer.innerHTML = currentData.recommendations.map(rec => {
+                const s = styles[rec.style] || styles.blue;
+                return `
+                <div class="p-4 rounded-xl ${s.bg} border ${s.border}">
+                    <div class="${s.text} font-semibold mb-1">${rec.title}</div>
+                    <p class="text-sm text-slate-600 dark:text-slate-400">${rec.desc} <br><strong class="text-slate-900 dark:text-slate-200">Hành động:</strong> ${rec.action}</p>
+                </div>`;
+            }).join('');
+        }
+
+        // Chart 1: Trend (What is happening)
+        const ctxTrend = document.getElementById('trendChart').getContext('2d');
+        new Chart(ctxTrend, {
+            type: 'line',
+            data: {
+                labels: ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'CN'],
+                datasets: [{
+                    label: 'Tích cực',
+                    data: currentData.trend.positive,
+                    borderColor: '#3b82f6', // Primary Blue
+                    backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                    fill: true,
+                    tension: 0.4
+                }, {
+                    label: 'Tiêu cực',
+                    data: currentData.trend.negative,
+                    borderColor: '#ef4444', // Red
+                    backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                    fill: true,
+                    tension: 0.4
+                }, {
+                    label: 'Trung tính',
+                    data: currentData.trend.neutral,
+                    borderColor: '#94a3b8',
+                    backgroundColor: 'rgba(148, 163, 184, 0.1)',
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+        });
+
+        // Chart 2: Sentiment Distribution (Pie Chart)
+        // Calculate totals from trend data
+        const trendSource = (currentData.trend && currentData.trend.positive) ? currentData.trend : defaultData.trend;
+        const totalPositive = (trendSource.positive || []).reduce((a, b) => a + b, 0);
+        const totalNegative = (trendSource.negative || []).reduce((a, b) => a + b, 0);
+        const totalNeutral = (trendSource.neutral || []).reduce((a, b) => a + b, 0);
+
+        const ctxDist = document.getElementById('distributionChart').getContext('2d');
+        new Chart(ctxDist, {
+            type: 'pie',
+            data: {
+                labels: ['Tích cực', 'Tiêu cực', 'Trung tính'],
+                datasets: [{
+                    data: [totalPositive, totalNegative, totalNeutral],
+                    backgroundColor: ['#3b82f6', '#ef4444', '#94a3b8'],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom' },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                const value = context.raw;
+                                const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                const percentage = Math.round((value / total) * 100) + '%';
+                                return `${context.label}: ${percentage}`;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Chart 3: Business Impact (Combo Chart with Dual Axes)
+        const ctxImpact = document.getElementById('impactChart').getContext('2d');
+        new Chart(ctxImpact, {
+            type: 'bar',
+            data: {
+                labels: currentData.businessImpact ? currentData.businessImpact.labels : defaultData.businessImpact.labels,
+                datasets: [
+                    {
+                        label: 'Review Tiêu cực',
+                        data: currentData.businessImpact ? currentData.businessImpact.negativeReviews : defaultData.businessImpact.negativeReviews,
+                        backgroundColor: 'rgba(239, 68, 68, 0.6)', // Red bars
+                        borderColor: '#ef4444',
+                        borderWidth: 1,
+                        yAxisID: 'y',
+                        order: 2
+                    },
+                    {
+                        label: 'Doanh thu (Triệu VNĐ)',
+                        data: currentData.businessImpact ? currentData.businessImpact.revenue : defaultData.businessImpact.revenue,
+                        borderColor: '#10b981', // Green line
+                        backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                        type: 'line',
+                        tension: 0.4,
+                        borderWidth: 3,
+                        pointRadius: 4,
+                        yAxisID: 'y1',
+                        order: 1
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
+                scales: {
+                    y: { type: 'linear', display: true, position: 'left', title: { display: true, text: 'Số lượng Review' } },
+                    y1: { type: 'linear', display: true, position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: 'Doanh thu (Triệu đ)' } }
+                },
+                plugins: { legend: { position: 'top' } }
+            }
+        });
+    </script>
+</body>
+</html>

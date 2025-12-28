@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tổng quan Phân tích Cảm xúc</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script src="config.js"></script>
+<!-- Custom CSS -->
+<link href="style.css" rel="stylesheet"/>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white overflow-x-hidden antialiased font-display">
+<div class="relative flex h-full min-h-screen w-full flex-col overflow-hidden bg-background-light dark:bg-background-dark">
+<!-- Top App Bar -->
+<div class="flex items-center px-4 py-3 pb-2 justify-between sticky top-0 z-50 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md">
+<div class="flex size-10 shrink-0 items-center cursor-pointer" onclick="window.location.href='index5.html'">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 ring-2 ring-primary/20" data-alt="User profile avatar showing a smiling person" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAHc5j75vQt7EUkFkgdUptqkHhosRYEZU3ZCgnm3UO_rTwAGD8Zs-QzB2uSQqJ0GAMjDVxsA3GiIxYf2GIKcqNBLN7V_vzTzJOupVcAjM58NHxfSA1nzy1wP9B9icbzklV___yYzTkLZ85slT8N8AFteb75EsmqzwXHPG4GG6pF_Np_QcT5oa-Ltyvrwtl9LytvlVfTGatBak4raKGd6ucxflD7zGhAtE5jOSWdfaihB5ssb8fWggxBu2O19g_X9MJZCCSCqYNfbA");'>
+</div>
+</div>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Tổng quan</h2>
+<div class="flex w-10 items-center justify-end">
+<button onclick="window.location.href='import.html'" class="flex items-center justify-center rounded-full size-10 bg-primary/10 hover:bg-primary/20 text-primary transition-colors">
+<span class="material-symbols-outlined text-[24px]">upload_file</span>
+</button>
+</div>
+</div>
+<!-- Filter Segmented Control -->
+<div class="flex px-4 py-2">
+<div class="flex h-10 flex-1 items-center justify-center rounded-lg bg-gray-200 dark:bg-card-dark p-1">
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-md px-2 transition-all duration-200 has-[:checked]:bg-white dark:has-[:checked]:bg-primary has-[:checked]:shadow-sm has-[:checked]:text-primary dark:has-[:checked]:text-white text-slate-500 dark:text-neutral text-xs font-semibold leading-normal">
+<span class="truncate">7 Ngày</span>
+<input checked="" class="invisible w-0 h-0 absolute" name="time-filter" type="radio" value="7 Ngày"/>
+</label>
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-md px-2 transition-all duration-200 has-[:checked]:bg-white dark:has-[:checked]:bg-primary has-[:checked]:shadow-sm has-[:checked]:text-primary dark:has-[:checked]:text-white text-slate-500 dark:text-neutral text-xs font-semibold leading-normal">
+<span class="truncate">30 Ngày</span>
+<input class="invisible w-0 h-0 absolute" name="time-filter" type="radio" value="30 Ngày"/>
+</label>
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-md px-2 transition-all duration-200 has-[:checked]:bg-white dark:has-[:checked]:bg-primary has-[:checked]:shadow-sm has-[:checked]:text-primary dark:has-[:checked]:text-white text-slate-500 dark:text-neutral text-xs font-semibold leading-normal">
+<span class="truncate">Tháng</span>
+<input class="invisible w-0 h-0 absolute" name="time-filter" type="radio" value="Tháng này"/>
+</label>
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-md px-2 transition-all duration-200 has-[:checked]:bg-white dark:has-[:checked]:bg-primary has-[:checked]:shadow-sm has-[:checked]:text-primary dark:has-[:checked]:text-white text-slate-500 dark:text-neutral text-xs font-semibold leading-normal">
+<span class="truncate">Tất cả</span>
+<input class="invisible w-0 h-0 absolute" name="time-filter" type="radio" value="Tất cả"/>
+</label>
+</div>
+</div>
+<!-- Stats (Horizontal Scroll) -->
+<div class="w-full overflow-x-auto no-scrollbar pb-2">
+<div class="flex px-4 gap-3 min-w-max">
+<!-- Stat Card 1 -->
+<div class="flex flex-col gap-2 rounded-xl p-4 bg-white dark:bg-card-dark shadow-sm border border-gray-100 dark:border-card-border w-[140px]">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-neutral text-[20px]">rate_review</span>
+<p class="text-slate-500 dark:text-neutral text-xs font-semibold uppercase tracking-wider">Tổng</p>
+</div>
+<div>
+<p id="stat-total" class="text-slate-900 dark:text-white text-2xl font-bold leading-tight">1,245</p>
+<p class="text-positive text-xs font-medium mt-1 flex items-center">
+<span class="material-symbols-outlined text-[14px] mr-0.5">trending_up</span>
+                            +12%
+                        </p>
+</div>
+</div>
+<!-- Stat Card 2 -->
+<div class="flex flex-col gap-2 rounded-xl p-4 bg-white dark:bg-card-dark shadow-sm border border-gray-100 dark:border-card-border w-[140px]">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-neutral text-[20px]">sentiment_satisfied</span>
+<p class="text-slate-500 dark:text-neutral text-xs font-semibold uppercase tracking-wider">Cảm xúc</p>
+</div>
+<div>
+<p id="stat-sentiment" class="text-slate-900 dark:text-white text-2xl font-bold leading-tight">82%</p>
+<p class="text-positive text-xs font-medium mt-1 flex items-center">
+<span class="material-symbols-outlined text-[14px] mr-0.5">trending_up</span>
+                            +5%
+                        </p>
+</div>
+</div>
+<!-- Stat Card 3 -->
+<div class="flex flex-col gap-2 rounded-xl p-4 bg-white dark:bg-card-dark shadow-sm border border-gray-100 dark:border-card-border w-[140px]">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-neutral text-[20px]">thumb_up</span>
+<p class="text-slate-500 dark:text-neutral text-xs font-semibold uppercase tracking-wider">NPS</p>
+</div>
+<div>
+<p class="text-slate-900 dark:text-white text-2xl font-bold leading-tight">+45</p>
+<p class="text-positive text-xs font-medium mt-1 flex items-center">
+<span class="material-symbols-outlined text-[14px] mr-0.5">trending_up</span>
+                            +2%
+                        </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Sentiment Distribution (Horizontal Bars) -->
+<div class="px-4 py-4">
+<div class="flex flex-col gap-4 rounded-xl border border-gray-200 dark:border-card-border bg-white dark:bg-card-dark p-5 shadow-sm">
+<div class="flex justify-between items-end">
+<div class="flex flex-col gap-1">
+<p class="text-slate-500 dark:text-neutral text-sm font-medium">Tỷ lệ Cảm xúc</p>
+<p class="text-slate-900 dark:text-white text-xl font-bold leading-tight">Tổng quan</p>
+</div>
+<button onclick="window.location.href='index4.html'" class="text-primary text-sm font-semibold flex items-center">
+                        Chi tiết <span class="material-symbols-outlined text-[16px] ml-1">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-4">
+<!-- Positive -->
+<div class="flex items-center gap-2 min-w-[80px]">
+<div class="size-2 rounded-full bg-positive"></div>
+<p class="text-slate-600 dark:text-slate-300 text-xs font-bold">Tích cực</p>
+</div>
+<div class="h-8 flex-1 w-full bg-gray-100 dark:bg-[#111722] rounded-md overflow-hidden relative group">
+<div class="bg-positive/20 h-full absolute top-0 left-0 w-full"></div>
+<div class="bg-positive h-full rounded-md flex items-center justify-end px-2" style="width: 65%;">
+<span class="text-white text-[10px] font-bold">65%</span>
+</div>
+</div>
+<!-- Neutral -->
+<div class="flex items-center gap-2 min-w-[80px]">
+<div class="size-2 rounded-full bg-neutral"></div>
+<p class="text-slate-600 dark:text-slate-300 text-xs font-bold">Trung tính</p>
+</div>
+<div class="h-8 flex-1 w-full bg-gray-100 dark:bg-[#111722] rounded-md overflow-hidden relative">
+<div class="bg-neutral/20 h-full absolute top-0 left-0 w-full"></div>
+<div class="bg-neutral h-full rounded-md flex items-center justify-end px-2" style="width: 20%;">
+<span class="text-white text-[10px] font-bold">20%</span>
+</div>
+</div>
+<!-- Negative -->
+<div class="flex items-center gap-2 min-w-[80px]">
+<div class="size-2 rounded-full bg-negative"></div>
+<p class="text-slate-600 dark:text-slate-300 text-xs font-bold">Tiêu cực</p>
+</div>
+<div class="h-8 flex-1 w-full bg-gray-100 dark:bg-[#111722] rounded-md overflow-hidden relative">
+<div class="bg-negative/20 h-full absolute top-0 left-0 w-full"></div>
+<div class="bg-negative h-full rounded-md flex items-center justify-end px-2" style="width: 15%;">
+<span class="text-white text-[10px] font-bold">15%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Trend Chart (Bar) -->
+<div class="px-4 pb-4">
+<div class="flex flex-col gap-4 rounded-xl border border-gray-200 dark:border-card-border bg-white dark:bg-card-dark p-5 shadow-sm">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-slate-500 dark:text-neutral text-sm font-medium">Xu hướng tuần qua</p>
+<p class="text-slate-900 dark:text-white text-xl font-bold leading-tight mt-1">Biến động</p>
+</div>
+<div class="flex items-center gap-1 bg-positive/10 px-2 py-1 rounded-md">
+<span class="material-symbols-outlined text-positive text-[16px]">trending_up</span>
+<p class="text-positive text-xs font-bold">+8%</p>
+</div>
+</div>
+<div id="trend-bars" class="grid grid-cols-7 gap-2 items-end h-[140px] pt-4">
+<!-- Bars -->
+<div class="flex flex-col items-center gap-2 h-full justify-end group">
+<div class="w-full bg-primary/20 dark:bg-primary/20 rounded-t-sm relative h-full flex items-end overflow-hidden group-hover:bg-primary/30 transition-colors">
+<div class="w-full bg-primary h-[60%]"></div>
+</div>
+<p class="text-slate-400 dark:text-neutral text-[10px] font-bold uppercase">T2</p>
+</div>
+<div class="flex flex-col items-center gap-2 h-full justify-end group">
+<div class="w-full bg-primary/20 dark:bg-primary/20 rounded-t-sm relative h-full flex items-end overflow-hidden group-hover:bg-primary/30 transition-colors">
+<div class="w-full bg-primary h-[100%]"></div>
+</div>
+<p class="text-slate-400 dark:text-neutral text-[10px] font-bold uppercase">T3</p>
+</div>
+<div class="flex flex-col items-center gap-2 h-full justify-end group">
+<div class="w-full bg-primary/20 dark:bg-primary/20 rounded-t-sm relative h-full flex items-end overflow-hidden group-hover:bg-primary/30 transition-colors">
+<div class="w-full bg-primary h-[85%]"></div>
+</div>
+<p class="text-slate-400 dark:text-neutral text-[10px] font-bold uppercase">T4</p>
+</div>
+<div class="flex flex-col items-center gap-2 h-full justify-end group">
+<div class="w-full bg-primary/20 dark:bg-primary/20 rounded-t-sm relative h-full flex items-end overflow-hidden group-hover:bg-primary/30 transition-colors">
+<div class="w-full bg-primary h-[75%]"></div>
+</div>
+<p class="text-slate-400 dark:text-neutral text-[10px] font-bold uppercase text-primary">T5</p>
+</div>
+<div class="flex flex-col items-center gap-2 h-full justify-end group">
+<div class="w-full bg-primary/20 dark:bg-primary/20 rounded-t-sm relative h-full flex items-end overflow-hidden group-hover:bg-primary/30 transition-colors">
+<div class="w-full bg-primary h-[30%]"></div>
+</div>
+<p class="text-slate-400 dark:text-neutral text-[10px] font-bold uppercase">T6</p>
+</div>
+<div class="flex flex-col items-center gap-2 h-full justify-end group">
+<div class="w-full bg-primary/20 dark:bg-primary/20 rounded-t-sm relative h-full flex items-end overflow-hidden group-hover:bg-primary/30 transition-colors">
+<div class="w-full bg-primary h-[45%]"></div>
+</div>
+<p class="text-slate-400 dark:text-neutral text-[10px] font-bold uppercase">T7</p>
+</div>
+<div class="flex flex-col items-center gap-2 h-full justify-end group">
+<div class="w-full bg-primary/20 dark:bg-primary/20 rounded-t-sm relative h-full flex items-end overflow-hidden group-hover:bg-primary/30 transition-colors">
+<div class="w-full bg-primary h-[60%]"></div>
+</div>
+<p class="text-slate-400 dark:text-neutral text-[10px] font-bold uppercase">CN</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Keywords Cloud -->
+<div class="px-4 pb-4">
+<h3 class="text-slate-900 dark:text-white text-base font-bold mb-3">Từ khóa phổ biến</h3>
+<div class="flex flex-wrap gap-2">
+<span class="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium bg-primary/10 text-primary border border-primary/20">
+                     Sản phẩm tốt
+                 </span>
+<span class="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium bg-negative/10 text-negative border border-negative/20">
+                     Giao hàng chậm
+                 </span>
+<span class="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-card-dark text-slate-700 dark:text-slate-300 border border-gray-200 dark:border-card-border">
+                     Chất lượng
+                 </span>
+<span class="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-card-dark text-slate-700 dark:text-slate-300 border border-gray-200 dark:border-card-border">
+                     Giá rẻ
+                 </span>
+<span class="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-card-dark text-slate-700 dark:text-slate-300 border border-gray-200 dark:border-card-border">
+                     Đóng gói
+                 </span>
+<span class="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-card-dark text-slate-700 dark:text-slate-300 border border-gray-200 dark:border-card-border">
+                     CSKH
+                 </span>
+</div>
+</div>
+<!-- Recent Activity List -->
+<div class="px-4 pb-8">
+<div class="flex justify-between items-center mb-3">
+<h3 class="text-slate-900 dark:text-white text-base font-bold">Hoạt động gần đây</h3>
+<a class="text-primary text-xs font-semibold" href="index4.html">Xem tất cả</a>
+</div>
+<div id="recent-activity" class="flex flex-col gap-3">
+<!-- Review 1 -->
+<div class="p-3 bg-white dark:bg-card-dark rounded-xl border border-gray-200 dark:border-card-border flex gap-3 shadow-sm">
+<div class="size-8 shrink-0 rounded-full bg-positive/10 flex items-center justify-center text-positive">
+<span class="material-symbols-outlined text-[18px]">sentiment_satisfied</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-center mb-1">
+<p class="text-slate-900 dark:text-white text-sm font-semibold truncate">Nguyễn Văn A</p>
+<span class="text-slate-400 text-[10px]">2p trước</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-xs leading-relaxed line-clamp-2">
+                            Sản phẩm tuyệt vời, giao hàng nhanh hơn dự kiến. Rất hài lòng với chất lượng!
+                        </p>
+</div>
+</div>
+<!-- Review 2 -->
+<div class="p-3 bg-white dark:bg-card-dark rounded-xl border border-gray-200 dark:border-card-border flex gap-3 shadow-sm">
+<div class="size-8 shrink-0 rounded-full bg-negative/10 flex items-center justify-center text-negative">
+<span class="material-symbols-outlined text-[18px]">sentiment_dissatisfied</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-center mb-1">
+<p class="text-slate-900 dark:text-white text-sm font-semibold truncate">Trần Thị B</p>
+<span class="text-slate-400 text-[10px]">15p trước</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-xs leading-relaxed line-clamp-2">
+                            Đóng gói hơi sơ sài, hộp bị móp méo khi nhận được. Cần cải thiện khâu vận chuyển.
+                        </p>
+</div>
+</div>
+<!-- Review 3 -->
+<div class="p-3 bg-white dark:bg-card-dark rounded-xl border border-gray-200 dark:border-card-border flex gap-3 shadow-sm">
+<div class="size-8 shrink-0 rounded-full bg-neutral/10 flex items-center justify-center text-neutral">
+<span class="material-symbols-outlined text-[18px]">sentiment_neutral</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-center mb-1">
+<p class="text-slate-900 dark:text-white text-sm font-semibold truncate">Lê Hoàng C</p>
+<span class="text-slate-400 text-[10px]">1h trước</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-xs leading-relaxed line-clamp-2">
+                            Sản phẩm dùng ổn trong tầm giá. Không quá đặc sắc nhưng chấp nhận được.
+                        </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Spacer -->
+<div class="h-6"></div>
+</div>
+
+<script>
+    // Logic liên kết dữ liệu từ import.html
+    const storedData = localStorage.getItem('analysisData');
+    if (storedData) {
+        const data = JSON.parse(storedData);
+        
+        // 1. Cập nhật Thống kê
+        // Tính tổng review từ dữ liệu biểu đồ trend
+        const totalPos = data.trend.positive.reduce((a, b) => a + b, 0);
+        const totalNeg = data.trend.negative.reduce((a, b) => a + b, 0);
+        const total = totalPos + totalNeg;
+        const sentimentScore = Math.round((totalPos / total) * 100);
+
+        document.getElementById('stat-total').innerText = total.toLocaleString();
+        document.getElementById('stat-sentiment').innerText = sentimentScore + "%";
+
+        // 2. Cập nhật Biểu đồ cột (CSS Height)
+        const bars = document.querySelectorAll('#trend-bars .bg-primary');
+        // Dữ liệu trend.positive có 7 phần tử tương ứng 7 ngày
+        bars.forEach((bar, index) => {
+            if (data.trend.positive[index] !== undefined) {
+                // Giả sử max height là 100 đơn vị review để tính % chiều cao
+                const heightPercent = Math.min(data.trend.positive[index], 100); 
+                bar.style.height = heightPercent + "%";
+            }
+        });
+
+        // 3. Cập nhật Hoạt động gần đây (Dựa trên cảm xúc chủ đạo)
+        const isPositive = sentimentScore > 50;
+        const activityContainer = document.getElementById('recent-activity');
+        
+        if (isPositive) {
+            activityContainer.innerHTML = `
+                <div class="p-3 bg-white dark:bg-card-dark rounded-xl border border-gray-200 dark:border-card-border flex gap-3 shadow-sm">
+                    <div class="size-8 shrink-0 rounded-full bg-positive/10 flex items-center justify-center text-positive"><span class="material-symbols-outlined text-[18px]">sentiment_satisfied</span></div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex justify-between items-center mb-1"><p class="text-slate-900 dark:text-white text-sm font-semibold truncate">Người dùng mới</p><span class="text-slate-400 text-[10px]">Vừa xong</span></div>
+                        <p class="text-slate-500 dark:text-slate-400 text-xs leading-relaxed line-clamp-2">Dữ liệu phân tích cho thấy tín hiệu rất tích cực! Tiếp tục phát huy.</p>
+                    </div>
+                </div>
+                <div class="p-3 bg-white dark:bg-card-dark rounded-xl border border-gray-200 dark:border-card-border flex gap-3 shadow-sm">
+                    <div class="size-8 shrink-0 rounded-full bg-positive/10 flex items-center justify-center text-positive"><span class="material-symbols-outlined text-[18px]">thumb_up</span></div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex justify-between items-center mb-1"><p class="text-slate-900 dark:text-white text-sm font-semibold truncate">Khách hàng VIP</p><span class="text-slate-400 text-[10px]">5p trước</span></div>
+                        <p class="text-slate-500 dark:text-slate-400 text-xs leading-relaxed line-clamp-2">Sản phẩm đúng như mong đợi, đóng gói cẩn thận.</p>
+                    </div>
+                </div>`;
+        } else {
+            activityContainer.innerHTML = `
+                <div class="p-3 bg-white dark:bg-card-dark rounded-xl border border-gray-200 dark:border-card-border flex gap-3 shadow-sm">
+                    <div class="size-8 shrink-0 rounded-full bg-negative/10 flex items-center justify-center text-negative"><span class="material-symbols-outlined text-[18px]">warning</span></div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex justify-between items-center mb-1"><p class="text-slate-900 dark:text-white text-sm font-semibold truncate">Cảnh báo hệ thống</p><span class="text-slate-400 text-[10px]">Vừa xong</span></div>
+                        <p class="text-slate-500 dark:text-slate-400 text-xs leading-relaxed line-clamp-2">Phát hiện lượng lớn phản hồi tiêu cực. Cần kiểm tra ngay!</p>
+                    </div>
+                </div>`;
+        }
+    }
+</script>
+</body></html>

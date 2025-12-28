@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cài đặt</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Config -->
+<script src="config.js"></script>
+<!-- Custom CSS -->
+<link href="style.css" rel="stylesheet"/>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white min-h-screen overflow-x-hidden">
+<!-- Top App Bar -->
+<div class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 transition-colors duration-300">
+<div class="flex flex-col gap-2 px-4 py-2">
+<div class="flex items-center h-10 justify-between">
+<button onclick="window.location.href='index3.html'" class="p-2 -ml-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors">
+<span class="material-symbols-outlined text-gray-500 dark:text-gray-400">arrow_back_ios_new</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-8 w-8" data-alt="Small user profile avatar showing a smiling person" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA1SH_Id9EmkbA7ciYMocFvkspUq_0BglnLLrJrAT5rknEigPP7Q8GzgD3a1HodA9I8BTUv9BE-jFhKfDPmFjEy_ygBTzQoUHvyIy9sZ5u63MoaNWyT3RCREhVa5Qqzl2MruKl3MKILAC1KUk2l4k6vV5-L_uCeEqCPRBW0ewKwApGb0fLJ27AbtsjdNDkf-LM4S5et9rffs_QoS22Y1yoiOHn6JF6ISh1qS-fG_G7Tz2KbrULXO70V_yvEAzFkRbr9wuAQVyDaZw");'></div>
+</div>
+<h1 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Cài đặt</h1>
+</div>
+</div>
+<!-- Main Content Area -->
+<div class="p-4 pb-12 flex flex-col gap-6">
+<!-- Section 1: Account -->
+<div class="flex flex-col gap-2">
+<h3 class="px-2 text-sm font-medium text-gray-500 uppercase tracking-wider">Tài khoản</h3>
+<div class="flex flex-col bg-white dark:bg-surface-dark rounded-xl overflow-hidden shadow-sm border border-gray-100 dark:border-gray-800">
+<!-- Profile Row -->
+<div class="flex items-center gap-4 p-4 border-b border-gray-100 dark:border-gray-700/50">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-16 w-16 shrink-0" data-alt="User profile picture of Nguyen Van A" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDzRO8-2ebvPeDZqgz3vO_-lX15hFTOky5jVdg7W0b2p_yZbA33Lwa2LzRkM_gwH0ioNnugc7LvMVrNChnmhXntW8OR76YOEES8J769ta_4ieNJ5uZoShKKMEy8i_PMC9wIIa26pdvnWeekJEMxIF_DkXwzkmQ1aQ3HsFEN_2l7A3531KqW3Ucjfey8YnD1jQi8qw9VUH4aMwevCof29iz-dplKGER7zP92Goh9Q8Jtao5NfXSqAl7q3U2ojZ7jaP8MIBD4rd_pNA");'></div>
+<div class="flex flex-col justify-center flex-1 min-w-0">
+<p class="text-lg font-bold leading-tight truncate">Nguyễn Văn A</p>
+<p class="text-gray-500 dark:text-[#92a4c9] text-sm truncate">nguyenvana@example.com</p>
+<span class="inline-flex items-center mt-1 px-2 py-0.5 rounded text-xs font-medium bg-primary/20 text-primary w-fit">
+                            Admin
+                        </span>
+</div>
+<span class="material-symbols-outlined text-gray-400">chevron_right</span>
+</div>
+<!-- Plan Row -->
+<div class="flex items-center justify-between p-4 active:bg-gray-50 dark:active:bg-gray-800 transition-colors cursor-pointer">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/30 text-primary">
+<span class="material-symbols-outlined text-xl">diamond</span>
+</div>
+<span class="text-base font-medium">Gói dịch vụ</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-gray-500 dark:text-gray-400">Pro Plan</span>
+<span class="material-symbols-outlined text-gray-400 text-sm">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 2: Analysis Parameters -->
+<div class="flex flex-col gap-2">
+<h3 class="px-2 text-sm font-medium text-gray-500 uppercase tracking-wider">Tham số Phân tích</h3>
+<div class="flex flex-col bg-white dark:bg-surface-dark rounded-xl overflow-hidden shadow-sm border border-gray-100 dark:border-gray-800">
+<!-- Slider Item -->
+<div class="p-4 border-b border-gray-100 dark:border-gray-700/50">
+<div class="flex justify-between items-center mb-2">
+<span class="text-base font-medium">Độ nhạy cảm xúc</span>
+<span class="text-sm text-primary font-semibold">75%</span>
+</div>
+<input class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer dark:bg-gray-700" max="100" min="1" type="range" value="75"/>
+<div class="flex justify-between mt-1 text-xs text-gray-400">
+<span>Lỏng lẻo</span>
+<span>Chặt chẽ</span>
+</div>
+</div>
+<!-- Language Item -->
+<div class="flex items-center justify-between p-4 border-b border-gray-100 dark:border-gray-700/50 active:bg-gray-50 dark:active:bg-gray-800 transition-colors cursor-pointer">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center w-8 h-8 rounded-full bg-indigo-100 dark:bg-indigo-900/30 text-indigo-500">
+<span class="material-symbols-outlined text-xl">translate</span>
+</div>
+<span class="text-base font-medium">Ngôn ngữ phân tích</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-gray-500 dark:text-gray-400">Tiếng Việt</span>
+<span class="material-symbols-outlined text-gray-400 text-sm">chevron_right</span>
+</div>
+</div>
+<!-- Tags Input Item -->
+<div class="p-4">
+<div class="flex justify-between items-center mb-3">
+<span class="text-base font-medium">Từ khóa loại trừ</span>
+<button class="text-primary text-sm font-semibold">Thêm mới</button>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200">
+                            spam
+                            <button class="ml-1.5 text-gray-500 hover:text-gray-700 dark:hover:text-white focus:outline-none">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</span>
+<span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200">
+                            quảng cáo
+                            <button class="ml-1.5 text-gray-500 hover:text-gray-700 dark:hover:text-white focus:outline-none">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</span>
+<span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200">
+                            seeding
+                            <button class="ml-1.5 text-gray-500 hover:text-gray-700 dark:hover:text-white focus:outline-none">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 3: Data Sources -->
+<div class="flex flex-col gap-2">
+<h3 class="px-2 text-sm font-medium text-gray-500 uppercase tracking-wider">Nguồn dữ liệu</h3>
+<div class="flex flex-col bg-white dark:bg-surface-dark rounded-xl overflow-hidden shadow-sm border border-gray-100 dark:border-gray-800">
+<!-- Shopee -->
+<div class="flex items-center justify-between p-4 border-b border-gray-100 dark:border-gray-700/50">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-[#ee4d2d] flex items-center justify-center text-white font-bold text-xs" data-alt="Shopee logo placeholder">S</div>
+<div class="flex flex-col">
+<span class="text-base font-medium">Shopee Store</span>
+<span class="text-xs text-green-500 flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span> Đang hoạt động
+                            </span>
+</div>
+</div>
+<span class="material-symbols-outlined text-gray-400">more_horiz</span>
+</div>
+<!-- Facebook -->
+<div class="flex items-center justify-between p-4 border-b border-gray-100 dark:border-gray-700/50">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-[#1877F2] flex items-center justify-center text-white" data-alt="Facebook logo placeholder">
+<span class="material-symbols-outlined text-[20px]">public</span>
+</div>
+<div class="flex flex-col">
+<span class="text-base font-medium">Facebook Page</span>
+<span class="text-xs text-yellow-500 flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-yellow-500"></span> Đang đồng bộ...
+                            </span>
+</div>
+</div>
+<span class="material-symbols-outlined text-gray-400">more_horiz</span>
+</div>
+<!-- Tiki (Error state) -->
+<div class="flex items-center justify-between p-4 border-b border-gray-100 dark:border-gray-700/50">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-[#1A94FF] flex items-center justify-center text-white font-bold text-xs" data-alt="Tiki logo placeholder">T</div>
+<div class="flex flex-col">
+<span class="text-base font-medium">Tiki Official</span>
+<span class="text-xs text-red-500 flex items-center gap-1">
+<span class="material-symbols-outlined text-[10px]">error</span> Lỗi kết nối
+                            </span>
+</div>
+</div>
+<button class="text-sm text-primary font-medium">Kết nối lại</button>
+</div>
+<!-- Sync Settings -->
+<div class="flex items-center justify-between p-4 border-b border-gray-100 dark:border-gray-700/50">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center w-8 h-8 rounded-full bg-purple-100 dark:bg-purple-900/30 text-purple-500">
+<span class="material-symbols-outlined text-xl">sync</span>
+</div>
+<span class="text-base font-medium">Tần suất đồng bộ</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-gray-500 dark:text-gray-400">Thời gian thực</span>
+<span class="material-symbols-outlined text-gray-400 text-sm">chevron_right</span>
+</div>
+</div>
+<!-- Add New -->
+<div class="flex items-center justify-center p-3 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors cursor-pointer group">
+<span class="text-primary font-medium flex items-center gap-2 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined">add_circle</span>
+                        Thêm nguồn mới
+                    </span>
+</div>
+</div>
+</div>
+<!-- Section 4: Notifications -->
+<div class="flex flex-col gap-2">
+<h3 class="px-2 text-sm font-medium text-gray-500 uppercase tracking-wider">Thông báo</h3>
+<div class="flex flex-col bg-white dark:bg-surface-dark rounded-xl overflow-hidden shadow-sm border border-gray-100 dark:border-gray-800">
+<!-- Toggle Item 1 -->
+<div class="flex items-center justify-between p-4 border-b border-gray-100 dark:border-gray-700/50">
+<div class="flex flex-col gap-0.5">
+<span class="text-base font-medium">Cảnh báo tiêu cực</span>
+<span class="text-xs text-gray-500 dark:text-gray-400">Nhận tin khi có đánh giá 1 sao</span>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 border-gray-300 appearance-none cursor-pointer transition-all duration-300 left-0" id="toggle1" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer transition-colors duration-300" for="toggle1"></label>
+</div>
+</div>
+<!-- Toggle Item 2 -->
+<div class="flex items-center justify-between p-4">
+<div class="flex flex-col gap-0.5">
+<span class="text-base font-medium">Báo cáo tuần</span>
+<span class="text-xs text-gray-500 dark:text-gray-400">Gửi tổng hợp vào sáng thứ 2</span>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 border-gray-300 appearance-none cursor-pointer transition-all duration-300 left-0" id="toggle2" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer transition-colors duration-300" for="toggle2"></label>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="mt-4 px-2">
+<button onclick="resetData()" class="w-full mb-3 py-3 rounded-xl bg-white dark:bg-surface-dark text-slate-600 dark:text-slate-300 font-medium hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors border border-gray-200 dark:border-gray-700 shadow-sm flex items-center justify-center gap-2">
+    <span class="material-symbols-outlined">restart_alt</span> Đặt lại dữ liệu Demo
+</button>
+<button onclick="window.location.href='index.html'" class="w-full py-3 rounded-xl bg-white dark:bg-surface-dark text-red-500 font-medium hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors border border-transparent shadow-sm">
+                Đăng xuất
+            </button>
+<p class="text-center text-xs text-gray-400 mt-6">Phiên bản 2.4.0 (Build 20231027)</p>
+</div>
+</div>
+
+<script>
+    function resetData() {
+        if(confirm('Bạn có chắc muốn xóa dữ liệu phân tích demo và quay về mặc định?')) {
+            localStorage.removeItem('analysisData');
+            alert('Đã đặt lại dữ liệu thành công!');
+            window.location.reload();
+        }
+    }
+</script>
+</body></html>

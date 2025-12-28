@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Review Details &amp; Sentiment</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Config -->
+<script src="config.js"></script>
+<!-- Custom CSS -->
+<link href="style.css" rel="stylesheet"/>
+</head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen font-display text-slate-900 dark:text-white transition-colors duration-200">
+<!-- Main Container -->
+<div class="relative flex flex-col w-full min-h-screen overflow-hidden bg-background-light dark:bg-background-dark">
+<!-- Top App Bar (Sticky) -->
+<header class="sticky top-0 z-50 flex items-center justify-between px-4 py-3 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
+<button onclick="window.location.href='index3.html'" class="flex items-center justify-center w-10 h-10 -ml-2 rounded-full active:bg-gray-200 dark:active:bg-gray-800 transition-colors">
+<span class="material-symbols-outlined text-slate-900 dark:text-white">arrow_back</span>
+</button>
+<h1 class="flex-1 text-lg font-bold text-center text-slate-900 dark:text-white leading-tight">
+                Chi tiết Review
+            </h1>
+<button class="flex items-center justify-center w-10 h-10 -mr-2 rounded-full active:bg-gray-200 dark:active:bg-gray-800 transition-colors">
+<span class="material-symbols-outlined text-slate-900 dark:text-white">filter_list</span>
+</button>
+</header>
+<!-- Search Bar -->
+<div class="px-4 py-3 z-40 bg-background-light dark:bg-background-dark">
+<div class="relative flex items-center w-full h-12 rounded-xl bg-white dark:bg-card-dark border border-gray-200 dark:border-gray-700 shadow-sm focus-within:ring-2 focus-within:ring-primary focus-within:border-transparent transition-all">
+<div class="flex items-center justify-center pl-4 pr-2">
+<span class="material-symbols-outlined text-gray-400">search</span>
+</div>
+<input class="w-full h-full bg-transparent border-none focus:ring-0 text-slate-900 dark:text-white placeholder-gray-400 text-base font-normal" placeholder="Tìm kiếm theo từ khóa, SKU..." type="text"/>
+</div>
+</div>
+<!-- Sentiment Filter Chips (Horizontal Scroll) -->
+<div class="w-full px-4 pb-4">
+<div class="flex gap-3 overflow-x-auto no-scrollbar pb-1">
+<!-- Active Chip -->
+<button class="flex shrink-0 items-center gap-2 h-9 px-4 rounded-full bg-primary text-white shadow-md shadow-primary/20 transition-transform active:scale-95">
+<span class="material-symbols-outlined text-[20px]">check</span>
+<span class="text-sm font-medium whitespace-nowrap">Tất cả (120)</span>
+</button>
+<!-- Positive Chip -->
+<button class="flex shrink-0 items-center gap-2 h-9 px-4 rounded-full bg-white dark:bg-card-dark border border-gray-200 dark:border-gray-700 text-slate-600 dark:text-gray-300 transition-colors hover:bg-green-50 dark:hover:bg-green-900/10 active:scale-95">
+<span class="material-symbols-outlined text-[20px] text-green-500">sentiment_satisfied</span>
+<span class="text-sm font-medium whitespace-nowrap">Tích cực (80)</span>
+</button>
+<!-- Negative Chip -->
+<button class="flex shrink-0 items-center gap-2 h-9 px-4 rounded-full bg-white dark:bg-card-dark border border-gray-200 dark:border-gray-700 text-slate-600 dark:text-gray-300 transition-colors hover:bg-red-50 dark:hover:bg-red-900/10 active:scale-95">
+<span class="material-symbols-outlined text-[20px] text-red-500">sentiment_dissatisfied</span>
+<span class="text-sm font-medium whitespace-nowrap">Tiêu cực (10)</span>
+</button>
+<!-- Neutral Chip -->
+<button class="flex shrink-0 items-center gap-2 h-9 px-4 rounded-full bg-white dark:bg-card-dark border border-gray-200 dark:border-gray-700 text-slate-600 dark:text-gray-300 transition-colors hover:bg-gray-50 dark:hover:bg-gray-800 active:scale-95">
+<span class="material-symbols-outlined text-[20px] text-yellow-500">sentiment_neutral</span>
+<span class="text-sm font-medium whitespace-nowrap">Trung tính (30)</span>
+</button>
+</div>
+</div>
+<!-- Review List -->
+<div id="review-list" class="flex flex-col px-4 pb-20 gap-4">
+<!-- Review Item 1: Positive -->
+<article class="flex flex-col p-4 rounded-xl bg-card-light dark:bg-card-dark border border-gray-100 dark:border-gray-800 shadow-sm">
+<div class="flex items-start justify-between mb-3">
+<div class="flex items-center gap-3">
+<div class="relative w-10 h-10 rounded-full overflow-hidden bg-gray-200">
+<img alt="Avatar of user Nguyen Van A" class="w-full h-full object-cover" data-alt="User avatar male portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_y057pSGZCuePPNPsmFNthAVi8w--FiVcHKGQBuN0wH-tfBh-y5MdsavL-i3ugpJqlGjRwG3HCHLN7rBIi6KBwcs72Nu2lm42Meq-mad29mliL-YuN0TQCBr5ABrauRR0Q7cx8yL4gOEXpBayGefCjiUjRtthd8LUXPd1KCOit6XQj5IhNxHtk6R1QWj2zSwSPdHFV4Vxifk3D0bDUEN9gOcPMezqXrMD-BhbHvcYNMdNSPx4z4PQ9jbPIBt5Et-iqZ19HX_POA"/>
+</div>
+<div class="flex flex-col">
+<h3 class="text-sm font-semibold text-slate-900 dark:text-white">Nguyễn Văn A</h3>
+<span class="text-xs text-gray-500 dark:text-gray-400">12 Nov, 10:30 AM</span>
+</div>
+</div>
+<div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400">
+<span class="material-symbols-outlined icon-filled text-[16px]">sentiment_satisfied</span>
+<span class="text-xs font-semibold">Tích cực</span>
+</div>
+</div>
+<div class="mb-3">
+<p class="text-sm leading-relaxed text-slate-700 dark:text-gray-300">
+                        Sản phẩm dùng rất tốt, giao hàng nhanh hơn dự kiến. Đóng gói cẩn thận, shipper thân thiện. Sẽ ủng hộ shop dài dài!
+                    </p>
+</div>
+<div class="flex items-center justify-between pt-3 border-t border-gray-100 dark:border-gray-700/50">
+<div class="flex items-center gap-2">
+<span class="text-xs font-medium text-gray-500 uppercase tracking-wider">SKU: VN-1234</span>
+</div>
+<!-- Interaction icons (optional polish) -->
+<div class="flex gap-3">
+<button class="text-gray-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">reply</span>
+</button>
+<button class="text-gray-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">flag</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Review Item 2: Negative -->
+<article class="flex flex-col p-4 rounded-xl bg-card-light dark:bg-card-dark border border-gray-100 dark:border-gray-800 shadow-sm">
+<div class="flex items-start justify-between mb-3">
+<div class="flex items-center gap-3">
+<div class="relative w-10 h-10 rounded-full overflow-hidden bg-gray-200">
+<img alt="Avatar of user Tran Thi B" class="w-full h-full object-cover" data-alt="User avatar female portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBl61YgF0vRNC-nolw3FI7TOGeZxN8VtBIFvz2vdW8lXkvvzoHYcSOOGsf43hSIL3NYSfFmXShMlXQKP0znpvxey_6S-6T20EQeuRiUDUQmae0FFStGWZQRxDk80lrMV9ZdBZConmCHHxHeTBbkGuezGDQ5jaATPerscOTEnDAn7PKOSQv9HQ0J78b0FkonQw8LtNckeoN4eRow9pKv0xzcTroaL7sDokoljHipulDxZ_i8EiLGEan0NYxHu8vQzW-3CPvt60lwkw"/>
+</div>
+<div class="flex flex-col">
+<h3 class="text-sm font-semibold text-slate-900 dark:text-white">Trần Thị B</h3>
+<span class="text-xs text-gray-500 dark:text-gray-400">11 Nov, 08:15 PM</span>
+</div>
+</div>
+<div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400">
+<span class="material-symbols-outlined icon-filled text-[16px]">sentiment_dissatisfied</span>
+<span class="text-xs font-semibold">Tiêu cực</span>
+</div>
+</div>
+<div class="mb-3">
+<p class="text-sm leading-relaxed text-slate-700 dark:text-gray-300">
+                        Chất lượng không như quảng cáo, màu sắc bị sai lệch so với hình ảnh trên web. Hơi thất vọng vì đã chờ đợi lâu.
+                    </p>
+</div>
+<div class="flex items-center justify-between pt-3 border-t border-gray-100 dark:border-gray-700/50">
+<div class="flex items-center gap-2">
+<span class="text-xs font-medium text-gray-500 uppercase tracking-wider">SKU: VN-5678</span>
+</div>
+<div class="flex gap-3">
+<button class="text-gray-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">reply</span>
+</button>
+<button class="text-gray-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">flag</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Review Item 3: Neutral -->
+<article class="flex flex-col p-4 rounded-xl bg-card-light dark:bg-card-dark border border-gray-100 dark:border-gray-800 shadow-sm">
+<div class="flex items-start justify-between mb-3">
+<div class="flex items-center gap-3">
+<div class="relative w-10 h-10 rounded-full overflow-hidden bg-gray-200">
+<!-- Using a placeholder pattern as fallback/abstract avatar -->
+<div class="w-full h-full bg-gradient-to-br from-blue-400 to-indigo-500 flex items-center justify-center text-white font-bold text-sm" data-alt="Abstract gradient avatar">LM</div>
+</div>
+<div class="flex flex-col">
+<h3 class="text-sm font-semibold text-slate-900 dark:text-white">Lê Minh C</h3>
+<span class="text-xs text-gray-500 dark:text-gray-400">10 Nov, 02:45 PM</span>
+</div>
+</div>
+<div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400">
+<span class="material-symbols-outlined icon-filled text-[16px]">sentiment_neutral</span>
+<span class="text-xs font-semibold">Trung tính</span>
+</div>
+</div>
+<div class="mb-3">
+<p class="text-sm leading-relaxed text-slate-700 dark:text-gray-300">
+                        Hàng ổn trong tầm giá. Không quá xuất sắc nhưng dùng được. Giao hàng hơi chậm một chút do kẹt biên.
+                    </p>
+</div>
+<div class="flex items-center justify-between pt-3 border-t border-gray-100 dark:border-gray-700/50">
+<div class="flex items-center gap-2">
+<span class="text-xs font-medium text-gray-500 uppercase tracking-wider">SKU: VN-9988</span>
+</div>
+<div class="flex gap-3">
+<button class="text-gray-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">reply</span>
+</button>
+<button class="text-gray-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">flag</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Review Item 4: Positive (Another one) -->
+<article class="flex flex-col p-4 rounded-xl bg-card-light dark:bg-card-dark border border-gray-100 dark:border-gray-800 shadow-sm">
+<div class="flex items-start justify-between mb-3">
+<div class="flex items-center gap-3">
+<div class="relative w-10 h-10 rounded-full overflow-hidden bg-gray-200">
+<img alt="Avatar of user Pham D" class="w-full h-full object-cover" data-alt="User avatar male portrait with glasses" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDdjV5gkgpCgFzhlLkBw7hWrEhHM2SHde8Y0wtm1Wks43GsB2g7sGgOdDiIlVKk7I_9ev220HNveEGpD7BS3DPK7sDg64jcB08h2udoHUjwD90OflTS4JFRjLNd8d5pPlZpsGFtqK9NA5fwPVpGk6y6tZq0XN30Sag47sx8L2Hbl1Vxh2iVTzvuLHNxN-Oo-yw_-PD_ilBQ8Av4kRZTGf6A_CiJks5YnZ70IUN5LLkvCcQWz2HXynBu7TM194LhplcjQGMALQ75Q"/>
+</div>
+<div class="flex flex-col">
+<h3 class="text-sm font-semibold text-slate-900 dark:text-white">Phạm Văn D</h3>
+<span class="text-xs text-gray-500 dark:text-gray-400">09 Nov, 11:20 AM</span>
+</div>
+</div>
+<div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400">
+<span class="material-symbols-outlined icon-filled text-[16px]">sentiment_satisfied</span>
+<span class="text-xs font-semibold">Tích cực</span>
+</div>
+</div>
+<div class="mb-3">
+<p class="text-sm leading-relaxed text-slate-700 dark:text-gray-300">
+                        Tuyệt vời! Đã mua lần thứ 2 và vẫn rất hài lòng. Sẽ giới thiệu cho bạn bè.
+                    </p>
+</div>
+<div class="flex items-center justify-between pt-3 border-t border-gray-100 dark:border-gray-700/50">
+<div class="flex items-center gap-2">
+<span class="text-xs font-medium text-gray-500 uppercase tracking-wider">SKU: VN-2233</span>
+</div>
+<div class="flex gap-3">
+<button class="text-gray-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">reply</span>
+</button>
+<button class="text-gray-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">flag</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Load More Trigger -->
+<div class="flex justify-center py-4">
+<button class="flex items-center gap-2 px-6 py-2.5 rounded-full bg-white dark:bg-card-dark border border-gray-200 dark:border-gray-700 text-sm font-semibold text-primary shadow-sm hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+<span class="material-symbols-outlined text-[20px] animate-spin">refresh</span>
+                    Tải thêm review
+                </button>
+</div>
+</div>
+<!-- Floating Action Button (Optional for Mobile Context) -->
+<button class="fixed bottom-6 right-6 w-14 h-14 bg-primary text-white rounded-full shadow-lg shadow-primary/40 flex items-center justify-center hover:bg-blue-600 active:scale-95 transition-all z-50">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+
+<script>
+    // Logic liên kết dữ liệu
+    const storedData = localStorage.getItem('analysisData');
+    if (storedData) {
+        const data = JSON.parse(storedData);
+        
+        // Tính toán cảm xúc chủ đạo
+        const totalPos = data.trend.positive.reduce((a, b) => a + b, 0);
+        const totalNeg = data.trend.negative.reduce((a, b) => a + b, 0);
+        const isPositive = totalPos > totalNeg;
+
+        const listContainer = document.getElementById('review-list');
+        
+        // Nếu dữ liệu là Tiêu cực, thay đổi danh sách review hiển thị
+        if (!isPositive) {
+            listContainer.innerHTML = `
+                <div class="p-4 mb-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl text-center">
+                    <p class="text-red-600 dark:text-red-400 font-medium">Đang hiển thị kết quả phân tích tiêu cực</p>
+                </div>
+                <!-- Review Tiêu cực 1 -->
+                <article class="flex flex-col p-4 rounded-xl bg-card-light dark:bg-card-dark border border-gray-100 dark:border-gray-800 shadow-sm">
+                    <div class="flex items-start justify-between mb-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center font-bold text-gray-500">KH</div>
+                            <div class="flex flex-col"><h3 class="text-sm font-semibold text-slate-900 dark:text-white">Khách hàng ẩn danh</h3><span class="text-xs text-gray-500">Vừa xong</span></div>
+                        </div>
+                        <div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400"><span class="material-symbols-outlined icon-filled text-[16px]">sentiment_dissatisfied</span><span class="text-xs font-semibold">Tiêu cực</span></div>
+                    </div>
+                    <div class="mb-3"><p class="text-sm leading-relaxed text-slate-700 dark:text-gray-300">Tôi rất thất vọng về dịch vụ lần này. ${data.churnDrivers ? 'Vấn đề về ' + data.churnDrivers.labels[0] + ' cần được xử lý ngay.' : ''}</p></div>
+                </article>
+                <!-- Review Tiêu cực 2 -->
+                <article class="flex flex-col p-4 rounded-xl bg-card-light dark:bg-card-dark border border-gray-100 dark:border-gray-800 shadow-sm">
+                    <div class="flex items-start justify-between mb-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center font-bold text-gray-500">NV</div>
+                            <div class="flex flex-col"><h3 class="text-sm font-semibold text-slate-900 dark:text-white">Nguyễn Văn B</h3><span class="text-xs text-gray-500">10 phút trước</span></div>
+                        </div>
+                        <div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400"><span class="material-symbols-outlined icon-filled text-[16px]">sentiment_dissatisfied</span><span class="text-xs font-semibold">Tiêu cực</span></div>
+                    </div>
+                    <div class="mb-3"><p class="text-sm leading-relaxed text-slate-700 dark:text-gray-300">Hoàn toàn không đồng ý với cách giải quyết của shop.</p></div>
+                </article>
+            `;
+        }
+    }
+</script>
+</body></html>

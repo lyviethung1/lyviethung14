@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html class="dark" lang="vi">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Nhập dữ liệu - Phân Tích Cảm Xúc</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="config.js"></script>
+    <link href="style.css" rel="stylesheet"/>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display min-h-screen flex flex-col antialiased text-slate-900 dark:text-white">
+    
+    <!-- Navbar -->
+    <nav class="bg-white dark:bg-surface-dark border-b border-gray-200 dark:border-gray-700 px-6 py-3 flex justify-between items-center sticky top-0 z-50">
+        <div class="flex items-center gap-3">
+            <button onclick="window.history.back()" class="w-10 h-10 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 flex items-center justify-center transition-colors">
+                <span class="material-symbols-outlined">arrow_back</span>
+            </button>
+            <h1 class="text-lg font-bold">Nhập dữ liệu phân tích</h1>
+        </div>
+        <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-primary to-blue-400 flex items-center justify-center text-white font-bold text-sm shadow-lg shadow-primary/30">LH</div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-4 md:p-8 max-w-3xl mx-auto w-full space-y-6">
+        
+        <!-- Option 1: File Upload -->
+        <div class="bg-white dark:bg-surface-dark p-6 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center text-green-600 dark:text-green-400">
+                    <span class="material-symbols-outlined">description</span>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold">Tải lên tệp dữ liệu</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Hỗ trợ định dạng .CSV, .XLSX (Excel)</p>
+                </div>
+            </div>
+            
+            <div id="dropZone" class="border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-xl p-8 text-center hover:border-primary hover:bg-blue-50 dark:hover:bg-blue-900/10 transition-all cursor-pointer group">
+                <span class="material-symbols-outlined text-4xl text-gray-400 group-hover:text-primary mb-3 transition-colors">cloud_upload</span>
+                <p class="text-sm text-slate-600 dark:text-slate-300 font-medium">Kéo thả file vào đây hoặc <span class="text-primary">duyệt file</span></p>
+                <p class="text-xs text-slate-400 mt-2">Tối đa 50MB</p>
+                <input type="file" id="fileInput" class="hidden" accept=".csv, .xlsx" />
+            </div>
+            <p id="fileName" class="text-sm text-primary font-medium mt-3 text-center hidden"></p>
+        </div>
+
+        <!-- Divider -->
+        <div class="relative py-2">
+            <div class="absolute inset-0 flex items-center">
+                <div class="w-full border-t border-gray-200 dark:border-gray-700"></div>
+            </div>
+            <div class="relative flex justify-center">
+                <span class="px-4 bg-background-light dark:bg-background-dark text-sm text-slate-500">Hoặc nhập thủ công</span>
+            </div>
+        </div>
+
+        <!-- Option 2: Manual Input -->
+        <div class="bg-white dark:bg-surface-dark p-6 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-full bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center text-purple-600 dark:text-purple-400">
+                    <span class="material-symbols-outlined">edit_note</span>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold">Dán nội dung Review</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Phân tích nhanh một đoạn văn bản</p>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <textarea class="w-full bg-gray-50 dark:bg-gray-800 border-gray-200 dark:border-gray-700 rounded-xl p-4 text-sm focus:ring-primary focus:border-primary text-slate-900 dark:text-white placeholder-slate-400" rows="6" placeholder="Ví dụ: Sản phẩm dùng rất tốt, nhưng giao hàng hơi chậm..."></textarea>
+                
+                <div class="flex items-center justify-between">
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" class="rounded border-gray-300 text-primary focus:ring-primary">
+                        <span class="text-sm text-slate-600 dark:text-slate-400">Lưu vào lịch sử phân tích</span>
+                    </label>
+                    <button onclick="analyzeData()" class="bg-primary hover:bg-blue-600 text-white px-6 py-2.5 rounded-xl font-medium shadow-lg shadow-primary/30 transition-all active:scale-95 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+                        Phân tích ngay
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // Xử lý Upload File
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+        const fileNameDisplay = document.getElementById('fileName');
+
+        dropZone.addEventListener('click', () => fileInput.click());
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                const file = e.target.files[0];
+                fileNameDisplay.textContent = `Đang phân tích: ${file.name}...`;
+                fileNameDisplay.classList.remove('hidden');
+                
+                // Gọi hàm phân tích giả lập cho file
+                analyzeFile(file);
+            }
+        });
+
+        function analyzeData() {
+            // Giả lập quá trình xử lý
+            const btn = document.querySelector('button[onclick="analyzeData()"]');
+            const textarea = document.querySelector('textarea');
+            const textInput = textarea ? textarea.value.trim() : "";
+            
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin text-[20px]">refresh</span> Đang xử lý...';
+            btn.disabled = true;
+            btn.classList.add('opacity-75');
+
+            // Giả lập dữ liệu mới sau khi phân tích (Data thay đổi so với mặc định)
+            // Logic: Nếu có từ khóa "tốt/thích" -> Giả lập kết quả Tích cực. Ngược lại -> Tiêu cực.
+            let isPositive = textInput.toLowerCase().includes("tốt") || textInput.toLowerCase().includes("thích") || textInput.toLowerCase().includes("tuyệt");
+            
+            const newData = {
+                trend: {
+                    positive: isPositive ? [80, 85, 90, 88, 92, 85, 95] : [30, 25, 40, 35, 20, 25, 30],
+                    negative: isPositive ? [10, 5, 8, 10, 5, 10, 5] : [60, 70, 55, 60, 75, 65, 60]
+                },
+                topics: {
+                    labels: isPositive ? ['Giá cả', 'Vận chuyển', 'Mẫu mã', 'CSKH', 'Khác'] : ['Thái độ phục vụ', 'Chất lượng SP', 'Giao hàng', 'Giá cả', 'Bảo hành'],
+                    data: isPositive ? [10, 5, 5, 2, 1] : [90, 75, 50, 40, 30] // Điểm rủi ro cao nếu tiêu cực
+                },
+                recommendations: isPositive ? [
+                    {
+                        title: "Phát huy điểm mạnh",
+                        desc: "Khách hàng rất hài lòng về sản phẩm.",
+                        action: "Tạo chiến dịch Marketing lan tỏa review tốt.",
+                        style: "green"
+                    },
+                    {
+                        title: "Chương trình tri ân",
+                        desc: "Tỷ lệ quay lại đang tăng cao.",
+                        action: "Gửi mã giảm giá cho khách hàng thân thiết.",
+                        style: "blue"
+                    }
+                ] : [
+                    {
+                        title: "Khắc phục vấn đề Giao hàng",
+                        desc: "Nhiều phản hồi về việc giao chậm trễ.",
+                        action: "Làm việc lại với đơn vị vận chuyển.",
+                        style: "red"
+                    },
+                    {
+                        title: "Cải thiện Đóng gói",
+                        desc: "Khách hàng phàn nàn hộp bị móp.",
+                        action: "Sử dụng thêm xốp chống sốc.",
+                        style: "yellow"
+                    }
+                ],
+                timestamp: new Date().toLocaleString('vi-VN')
+            };
+
+            setTimeout(() => {
+                localStorage.setItem('analysisData', JSON.stringify(newData));
+                // Chuyển hướng về Dashboard sau khi "xử lý" xong
+                window.location.href = 'index2.html';
+            }, 1500);
+        }
+
+        function analyzeFile(file) {
+            // Hiệu ứng loading trên vùng dropzone
+            dropZone.innerHTML = `
+                <div class="flex flex-col items-center py-4">
+                    <span class="material-symbols-outlined animate-spin text-4xl text-primary mb-3">refresh</span>
+                    <p class="text-slate-600 dark:text-slate-300 font-medium">Đang đọc dữ liệu từ ${file.name}...</p>
+                </div>
+            `;
+            dropZone.classList.add('pointer-events-none', 'opacity-75');
+
+            // Giả lập dữ liệu phân tích từ File (thường file sẽ chứa nhiều dữ liệu hỗn hợp)
+            const fileData = {
+                trend: {
+                    positive: [50, 55, 45, 60, 55, 65, 70],
+                    negative: [30, 25, 35, 20, 25, 15, 10]
+                },
+                topics: {
+                    labels: ['Thái độ phục vụ', 'Giá cả', 'Chất lượng SP', 'Giao hàng', 'Bảo hành'],
+                    data: [35, 25, 20, 15, 5]
+                },
+                recommendations: [
+                    {
+                        title: "Tối ưu hóa Giá bán",
+                        desc: "Dữ liệu file cho thấy 35% phàn nàn về giá.",
+                        action: "Xem xét chiến lược giá hoặc combo khuyến mãi.",
+                        style: "yellow"
+                    },
+                    {
+                        title: "Cải thiện Vận chuyển",
+                        desc: "Một số khu vực giao hàng chậm trễ.",
+                        action: "Làm việc lại với đối tác logistic.",
+                        style: "blue"
+                    }
+                ],
+                timestamp: new Date().toLocaleString('vi-VN') + ` (File: ${file.name})`
+            };
+
+            setTimeout(() => {
+                localStorage.setItem('analysisData', JSON.stringify(fileData));
+                window.location.href = 'index2.html';
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
